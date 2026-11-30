@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#050914" />
+    <meta name="description" content="An atmospheric journey through our solar system." />
+    <title>ORBITAL · A Solar System Explorer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="space" aria-label="Interactive 3D solar system"></canvas>
+      <div class="grain" aria-hidden="true"></div>
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Orbital home"><span class="brand-mark">O</span><span>ORBITAL<span class="brand-sub"> / SOLAR SYSTEM EXPLORER</span></span></a>
+        <div class="top-meta"><span class="live-dot"></span><span>LIVE SIMULATION</span><span class="meta-divider"></span><span id="clock">00:00:00</span></div>
+      </header>
+      <main>
+        <section class="hero-copy" id="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> A JOURNEY THROUGH OUR NEIGHBOURHOOD</p>
+          <h1>Somewhere<br />in the <em>cosmos.</em></h1>
+          <p class="hero-description">Eight worlds. One star. Countless stories waiting beyond the horizon.</p>
+          <div class="hero-actions">
+            <button class="primary-button" id="explore-button"><span>Explore the system</span><span class="button-arrow">↗</span></button>
+            <span class="hint">DRAG TO ORBIT <span>·</span> SCROLL TO ZOOM</span>
+          </div>
+        </section>
+        <section class="planet-panel hidden" id="planet-panel" aria-live="polite">
+          <button class="back-button" id="back-button">← <span>ALL PLANETS</span></button>
+          <p class="eyebrow" id="planet-index">PLANET 03 / 08</p>
+          <h2 id="planet-name">Earth</h2>
+          <p class="planet-kicker" id="planet-kicker">THE BLUE MARBLE</p>
+          <p class="planet-description" id="planet-description">Our pale blue dot, a world of oceans, continents, and life.</p>
+          <div class="planet-facts">
+            <div><span>MEAN RADIUS</span><strong id="planet-radius">6,371 km</strong></div>
+            <div><span>ORBITAL PERIOD</span><strong id="planet-period">365.25 days</strong></div>
+            <div><span>CLASS</span><strong id="planet-class">Terrestrial</strong></div>
+          </div>
+          <p class="panel-footnote">PLANET EXPLORATION · COMING INTO VIEW</p>
+        </section>
+        <aside class="system-ui" id="system-ui">
+          <div class="search-wrap"><span class="search-icon">⌕</span><input id="planet-search" type="search" placeholder="Find a planet..." autocomplete="off" aria-label="Find a planet" /><kbd>/</kbd><div class="search-results hidden" id="search-results"></div></div>
+          <div class="planet-rail" id="planet-rail" aria-label="Select a planet"></div>
+        </aside>
+        <div class="bottom-left"><span class="coordinate-label">SOL SYSTEM</span><span class="bottom-rule"></span><span id="view-label">WIDE ANGLE VIEW</span></div>
+        <div class="bottom-right"><span>01</span><span class="bottom-rule"></span><span>08 WORLDS</span></div>
+      </main>
+      <div class="intro-overlay" id="intro-overlay">
+        <div class="intro-stars"></div>
+        <div class="intro-content"><span class="intro-mark">O</span><p>THE UNIVERSE IS WAITING</p><button id="begin-button">BEGIN JOURNEY <span>↗</span></button></div>
+        <button class="skip-button" id="skip-button">SKIP INTRO ↗</button>
+      </div>
+      <div class="toast" id="toast" role="status"></div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
